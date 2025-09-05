@@ -35,10 +35,10 @@ After a successful COPR build, the service will post a `fedora-review` tool form
 
 In this example, the package is clearly broken, we can also see it below that the package fails to install in a clean mock build. Navigate to the details page and look for the task run relating to your PR to look for the logs.
 
-<img width="1561" height="421" alt="image" src="https://github.com/user-attachments/assets/35b46811-d2ed-4f2a-9c7f-06f573e9aefd" />
-<img width="1562" height="421" alt="image" src="https://github.com/user-attachments/assets/98eb6436-1fc1-4d21-a296-e76a57aec3a1" />
-<img width="1562" height="509" alt="image" src="https://github.com/user-attachments/assets/015e7cc1-9eae-495e-b6b4-664309409715" />
-<img width="1562" height="454" alt="image" src="https://github.com/user-attachments/assets/20cb5c11-783b-4b32-a21a-cddf4d56847d" />
+<img alt="image" src="https://github.com/user-attachments/assets/35b46811-d2ed-4f2a-9c7f-06f573e9aefd" />
+<img alt="image" src="https://github.com/user-attachments/assets/98eb6436-1fc1-4d21-a296-e76a57aec3a1" />
+<img alt="image" src="https://github.com/user-attachments/assets/015e7cc1-9eae-495e-b6b4-664309409715" />
+<img alt="image" src="https://github.com/user-attachments/assets/20cb5c11-783b-4b32-a21a-cddf4d56847d" />
 
 
 Once you are aware the package is broken, you can make the necessary fixes and push the changes again the service will start to run the tasks again.
