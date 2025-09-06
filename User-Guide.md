@@ -1,5 +1,18 @@
 # User Guide
 
+
+## Comparison to BugZilla-based process
+
+| Aspect              | Old Workflow (Bugzilla + fedora-review-service)                                         | New Workflow (Git + CI)                                                                       |
+|---------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| **Submission**      | Create a Bugzilla ticket, upload the SRPM/Spec to a server, and paste links into the ticket.  | Push to Git and open a Pull Request. Integrated directly with source code.                     |
+| **Feedback Trigger**| `fedora-review-service` starts a build on COPR and posts after a delay when it's complete.                | Checks run instantly when a PR is opened or updated.                                           |
+| **Feedback Format** | One long text comment in Bugzilla, combining all results into a single report.            | Separate pass/fail checks shown directly in the PR UI.                                         |
+| **Failure Analysis**| Must check the report to find the root cause, often buried in text.                        | Clear at-a-glance failures (e.g., “Installability Test”) with direct links to detailed logs.   |
+| **Iteration Cycle** | Fix the issue, rebuild/upload the SRPM, and post new links in a comment.                  | Commit and push changes. The PR updates automatically and all checks re-run.                   |
+
+## Usage
+
 The service currently runs for [review](https://codeberg.org/avant/review) 
 repository on codeberg.org for testing purposes.
 
@@ -7,7 +20,7 @@ The workflow is simple, when you need to submit a package,
 prepare the patches and `.spec` file for your package.
 
 ```bash
-git clonen https://codeberg.org/avant/review.git
+git clone https://codeberg.org/avant/review.git
 cd review
 git checkout new_review
 git add .
@@ -45,3 +58,4 @@ Once you are aware the package is broken, you can make the necessary fixes and p
 
 Someone from the packaging team will review the package and approve it if everything is fine.
 Once, you are happy with the package, you can close the PR and then you can look for a sponsor to secure a dist-git repo for the package.
+
