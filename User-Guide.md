@@ -3,7 +3,7 @@
 
 ## Comparison to BugZilla-based process
 
-| Aspect              | Old Workflow (Bugzilla + fedora-review-service)                                         | New Workflow (Git + CI)                                                                       |
+| Aspect              | Old Workflow (Bugzilla + fedora-review-service)                                         | New Workflow (Forgejo + CI)                                                                       |
 |---------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
 | **Submission**      | Create a Bugzilla ticket, upload the SRPM/Spec to a server, and paste links into the ticket.  | Push to Git and open a Pull Request. Integrated directly with source code.                     |
 | **Feedback Trigger**| `fedora-review-service` starts a build on COPR and posts after a delay when it's complete.                | Checks run instantly when a PR is opened or updated.                                           |
