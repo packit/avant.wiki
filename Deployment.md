@@ -36,8 +36,32 @@ copy the secrets over to the root of the service.
 cp -r secrets ~/avant/secrets
 ```
 
-Run the service
+## Run the service
 
 ```bash
 docker compose up -d
 ```
+
+## Expose the service for testing purposes
+
+To forward webhooks/requests between Forgejo and the service, you can use [smee.io](https://smee.io).  
+Follow the instructions there to create a new channel.
+
+Use the URL provided by Smee as your Webhook **Target URL** for the bot.
+
+## Setup Dashboard
+
+1.  Clone the dashboard repository:
+    
+    ```bash
+    git clone https://github.com/packit/dashboard
+    ```
+    
+2.  Copy the secrets from the service setup:
+    
+    ```bash
+    cp -r secrets/packit/dev <dashboard-repo>/secrets
+    ```
+    
+3.  Update the API URLs:  
+    Edit `app.py`, `config.py`, and `run_httpd.sh` to replace `API_URL` with the address of your local service, so the dashboard can query jobs and pipelines.
